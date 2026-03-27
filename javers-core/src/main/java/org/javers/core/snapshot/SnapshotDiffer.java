@@ -68,8 +68,13 @@ public class SnapshotDiffer {
     }
 
     private void addChanges(List<Change> changes, CdoSnapshot previousSnapshot, CdoSnapshot currentSnapshot) {
-        Diff diff = diffFactory.create(snapshotGraph(previousSnapshot), snapshotGraph(currentSnapshot), commitMetadata(currentSnapshot));
-        changes.addAll(diff.getChanges());
+        if (previousSnapshot != null) {
+            Diff diff = diffFactory.create(snapshotGraph(previousSnapshot), snapshotGraph(currentSnapshot), commitMetadata(currentSnapshot));
+            changes.addAll(diff.getChanges());
+        } else {
+            Diff diff = diffFactory.create(emptySnapshotGraph(), snapshotGraph(currentSnapshot), commitMetadata(currentSnapshot));
+            changes.addAll(diff.getChanges());
+        }
     }
 
     private SnapshotGraph snapshotGraph(CdoSnapshot snapshot) {
